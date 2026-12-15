@@ -11,29 +11,25 @@
  */
 class Solution {
 public:
-    int left_h(TreeNode* root){
-        int h=0;
-        while(root!=NULL){
-            h++;
-            root=root->left;
-        }
-        return h;
+int height(TreeNode* root,int id){
+    if(root==NULL)return 0;
+    int h=0;
+    while(root){
+        h++;
+        if(id==0)root=root->left;
+        else root=root->right;
     }
-    int right_h(TreeNode* root){
-        int h=0;
-        while(root!=NULL){
-            h++;
-            root= root->right;
-        }
-        return h;
-    }
+    return h;
+}
     int countNodes(TreeNode* root) {
         if(root==NULL)return 0;
-        int left = left_h(root);
-        int right= right_h(root);
+        int left = height(root,0);
+        int right = height(root,1);
         if(left==right){
             return (1<<left)-1;
         }
-        return 1+countNodes(root->left)+countNodes(root->right);
+        int l = countNodes(root->left);
+        int r= countNodes(root->right);
+        return 1+l+r;
     }
 };
